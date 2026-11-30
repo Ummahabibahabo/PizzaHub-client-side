@@ -1,7 +1,8 @@
 import { browseMenu } from "@/lib/actions/browseMenu";
 
-import BrowseMenuCard from "./BrowseMenuCard";
 import { MenuItem } from "../type.ts";
+
+import BrowseSearchPage from "./BrowseSearch";
 
 const BrowseMenuPage = async () => {
   const browseData: MenuItem[] = await browseMenu();
@@ -24,24 +25,11 @@ const BrowseMenuPage = async () => {
             favorite taste and explore something new.
           </p>
         </div>
-
-        {/* Menu Cards */}
-        {browseData.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {browseData.map((item) => (
-              <BrowseMenuCard item={item} key={item._id} />
-            ))}
-          </div>
-        ) : (
-          <div className="py-20 text-center">
-            <h2 className="text-xl font-semibold text-[#332522]">
-              No Menu Items Available
-            </h2>
-            <p className="mt-2 text-sm text-gray-500">
-              Please check back later.
-            </p>
-          </div>
-        )}
+        {/* searchMenu & filter by Category &filter by location*/}
+        <div>
+          {/* /* searchMenu */}
+          <BrowseSearchPage browseData={browseData}></BrowseSearchPage>
+        </div>
       </div>
     </section>
   );
