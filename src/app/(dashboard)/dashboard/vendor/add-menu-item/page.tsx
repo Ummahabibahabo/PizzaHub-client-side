@@ -17,6 +17,7 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { authClient } from "../../../../../lib/auth-client";
 import { redirect } from "next/navigation";
+import { toast } from "react-toastify";
 
 const AddMenuItemPage = () => {
   const { data: session } = authClient.useSession();
@@ -59,6 +60,7 @@ const AddMenuItemPage = () => {
     const result = await addMenu(addMenuData);
 
     if (result) {
+      toast.success(`${addMenuData.itemName} successfully added .`);
       redirect("/dashboard/vendor/my-menu-items");
     }
 

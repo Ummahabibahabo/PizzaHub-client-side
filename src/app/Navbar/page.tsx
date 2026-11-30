@@ -7,8 +7,10 @@ import { IoClose, IoMenuSharp } from "react-icons/io5";
 import NavUserPage from "./NavUserPage";
 import { FaPizzaSlice } from "react-icons/fa";
 import { authClient } from "@/lib/auth-client";
+import { usePathname } from "next/navigation";
 
 const NavbarPage = () => {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState("light");
 
@@ -29,11 +31,14 @@ const NavbarPage = () => {
       document.documentElement.classList.remove("dark");
     }
   };
+
   const { data: session } = authClient.useSession();
   const user = session?.user;
+
   console.log(user);
+
   return (
-    <header className="w-full  dark:bg-[#171412] border-b border-[#E8E2D8] dark:border-[#38302B] transition-colors duration-300">
+    <header className="w-full dark:bg-[#171412] border-b border-[#E8E2D8] dark:border-[#38302B] transition-colors duration-300">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
         {/* Mobile Menu Button */}
         <button
@@ -49,7 +54,6 @@ const NavbarPage = () => {
         </button>
 
         {/* Logo */}
-
         <Link
           href="/"
           className="flex items-center gap-1.5 sm:gap-2 shrink-0"
@@ -73,18 +77,27 @@ const NavbarPage = () => {
             </p>
           </div>
         </Link>
+
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-10">
           <Link
             href="/"
-            className="text-sm font-medium text-[#554D46] dark:text-[#E8DED5] hover:text-[#A53A37] transition"
+            className={`text-sm font-medium text-[#554D46] dark:text-[#E8DED5] hover:text-[#A53A37] transition ${
+              pathname === "/"
+                ? "text-[#A53A37] underline underline-offset-8"
+                : "text-black dark:text-gray-200"
+            }`}
           >
             Home
           </Link>
 
           <Link
-            href="/menu"
-            className="text-sm font-medium text-[#554D46] dark:text-[#E8DED5] hover:text-[#A53A37] transition"
+            href="/BrowseMenu"
+            className={`text-sm font-medium text-[#554D46] dark:text-[#E8DED5] hover:text-[#A53A37] transition ${
+              pathname === "/BrowseMenu"
+                ? "text-[#A53A37] underline underline-offset-8"
+                : "text-black dark:text-gray-200"
+            }`}
           >
             Browse Menu
           </Link>
@@ -92,7 +105,11 @@ const NavbarPage = () => {
           {user && (
             <Link
               href="/dashboard"
-              className="text-sm font-medium text-[#554D46] dark:text-[#E8DED5] hover:text-[#A53A37] transition"
+              className={`text-sm font-medium text-[#554D46] dark:text-[#E8DED5] hover:text-[#A53A37] transition ${
+                pathname === "/dashboard" || pathname.startsWith("/dashboard/")
+                  ? "text-[#A53A37] underline underline-offset-8"
+                  : "text-black dark:text-gray-200"
+              }`}
             >
               Dashboard
             </Link>
@@ -120,26 +137,40 @@ const NavbarPage = () => {
             <Link
               href="/"
               onClick={() => setMenuOpen(false)}
-              className="w-full text-sm font-medium text-[#554D46] dark:text-[#E8DED5] hover:bg-[#A53A37] rounded-xl px-3 py-2 transition"
+              className={`w-full text-sm font-medium rounded-xl px-3 py-2 transition ${
+                pathname === "/"
+                  ? "bg-[#A53A37] text-white"
+                  : "text-[#554D46] dark:text-[#E8DED5] hover:bg-[#A53A37]"
+              }`}
             >
               Home
             </Link>
 
             <Link
-              href="/menu"
+              href="/BrowseMenu"
               onClick={() => setMenuOpen(false)}
-              className="w-full text-sm font-medium text-[#554D46] dark:text-[#E8DED5] hover:bg-[#A53A37] rounded-xl px-3 py-2 transition"
+              className={`w-full text-sm font-medium rounded-xl px-3 py-2 transition ${
+                pathname === "/BrowseMenu"
+                  ? "bg-[#A53A37] text-white"
+                  : "text-[#554D46] dark:text-[#E8DED5] hover:bg-[#A53A37]"
+              }`}
             >
               Browse Menu
             </Link>
 
-            <Link
-              href="/dashboard"
-              onClick={() => setMenuOpen(false)}
-              className="w-full text-sm font-medium text-[#554D46] dark:text-[#E8DED5] hover:bg-[#A53A37] rounded-xl px-3 py-2 transition"
-            >
-              Dashboard
-            </Link>
+            {user && (
+              <Link
+                href="/dashboard"
+                onClick={() => setMenuOpen(false)}
+                className={`w-full text-sm font-medium rounded-xl px-3 py-2 transition ${
+                  pathname === "/dashboard"
+                    ? "bg-[#A53A37] text-white"
+                    : "text-[#554D46] dark:text-[#E8DED5] hover:bg-[#A53A37]"
+                }`}
+              >
+                Dashboard
+              </Link>
+            )}
           </nav>
         )}
       </div>

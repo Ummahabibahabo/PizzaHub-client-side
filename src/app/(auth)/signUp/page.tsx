@@ -24,6 +24,7 @@ const SignupPage = () => {
       email: string;
       image: string;
       password: string;
+      role: "vendor" | "customer";
     };
 
     console.log("signUp page", user);
@@ -105,6 +106,27 @@ const SignupPage = () => {
           />
         </div>
 
+        {/* Account Role */}
+        <div className="mb-4">
+          <label className="block text-sm font-semibold text-[#554D46] mb-2">
+            Account Type
+          </label>
+
+          <select
+            name="role"
+            defaultValue=""
+            required
+            className="w-full h-11 px-3 rounded-lg border border-[#E8E2D8] bg-white text-[#302923] outline-none focus:border-[#A53A37] transition"
+          >
+            <option value="" disabled>
+              Select your account type
+            </option>
+
+            <option value="vendor">Vendor</option>
+            <option value="customer">Customer</option>
+          </select>
+        </div>
+
         {/* Image URL */}
         <div className="mb-4">
           <label className="block text-sm font-semibold text-[#554D46] mb-2">
@@ -172,7 +194,9 @@ const SignupPage = () => {
         {/* Divider */}
         <div className="flex items-center gap-4 my-5">
           <div className="flex-1 h-px bg-[#E8E2D8]"></div>
+
           <span className="text-xs font-medium text-[#A69D95]">OR</span>
+
           <div className="flex-1 h-px bg-[#E8E2D8]"></div>
         </div>
 
