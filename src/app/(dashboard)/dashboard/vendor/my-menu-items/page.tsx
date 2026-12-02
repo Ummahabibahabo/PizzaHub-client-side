@@ -1,6 +1,6 @@
 import { myMenu } from "@/lib/actions/myMenus";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Plus, UtensilsCrossed } from "lucide-react";
 import { MenuItem } from "@/app/type.ts";
 import EmptyMyMenuPage from "./emptyMenu";
 import MyMenuCardPage from "./MyMenuCard";
@@ -12,7 +12,7 @@ const MyMenuItemsPage = async () => {
     <div className="w-full min-h-screen bg-[rgb(250,249,247)] dark:bg-[#171412] p-3 md:p-5 lg:p-6">
       <div className="w-full rounded-2xl border border-[#eae7e3] dark:border-[#38302B] bg-white dark:bg-[#25201D] text-black dark:text-white shadow-sm">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-4 border-b border-[#eeeae6] dark:border-[#38302B] px-5 py-6 sm:flex-row sm:items-center md:px-8">
+        <div className="flex flex-col justify-between gap-5 border-b border-[#eeeae6] dark:border-[#38302B] px-5 py-6 sm:flex-row sm:items-center md:px-8">
           <div>
             <h1 className="text-2xl font-bold text-[#292524] dark:text-white md:text-3xl">
               Your Menu
@@ -21,6 +21,23 @@ const MyMenuItemsPage = async () => {
             <p className="mt-2 text-sm text-[#99918b] dark:text-[#b8ada5]">
               Manage your menu items, update details and track approval status.
             </p>
+
+            {/* Total Menu Count */}
+            <div className="mt-5 inline-flex items-center gap-3 rounded-xl border border-[#f0dfd7] dark:border-[#49332d] bg-[#fff8f4] dark:bg-[#30231f] px-4 py-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#fbe5dc] dark:bg-[#49302a] text-[#c83e42]">
+                <UtensilsCrossed size={20} />
+              </div>
+
+              <div>
+                <p className="text-xs font-medium text-[#99918b] dark:text-[#b8ada5]">
+                  Total Menu Items
+                </p>
+
+                <p className="text-xl font-bold text-[#292524] dark:text-white">
+                  {data.length}
+                </p>
+              </div>
+            </div>
           </div>
 
           <Link

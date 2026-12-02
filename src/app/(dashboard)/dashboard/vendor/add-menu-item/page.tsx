@@ -68,7 +68,7 @@ const AddMenuItemPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFAF5] dark:bg-[#171412] px-4 py-6 md:px-6 lg:px-8">
+    <div className=" bg-[#FCFAF5] dark:bg-[#171412] px-4 py-6 md:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
         {/* Header */}
         <div className="mb-7 flex flex-wrap items-center justify-between gap-3">

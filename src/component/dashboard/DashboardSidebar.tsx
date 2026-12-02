@@ -234,7 +234,7 @@ const DashboardSidebarPage = ({ user }: { user: TDashboardbarItem }) => {
 
         <SidebarMenu>
           {/* Sign Out */}
-          <SidebarMenuItem>
+          {/* <SidebarMenuItem>
             <SidebarMenuButton
               onClick={handleSignOut}
               className="h-10 rounded-xl text-[#C83D3D] hover:bg-red-50 hover:text-[#C83D3D]"
@@ -242,7 +242,7 @@ const DashboardSidebarPage = ({ user }: { user: TDashboardbarItem }) => {
               <FaUser size={16} />
               <span className="text-sm font-medium">Sign out</span>
             </SidebarMenuButton>
-          </SidebarMenuItem>
+          </SidebarMenuItem> */}
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>

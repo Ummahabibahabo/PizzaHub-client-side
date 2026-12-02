@@ -74,7 +74,7 @@ const BrowseMenuCard = ({ item }: { item: MenuItem }) => {
 
           {/* View Details */}
           <Link
-            href={`/browse-menu/${item._id}`}
+            href={`/BrowseMenu/${item._id}`}
             className="flex shrink-0 items-center gap-1 rounded-lg bg-[#A83B3B] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#862D2D]"
           >
             Details
