@@ -188,7 +188,7 @@ export default async function PaymentSuccessPage({
 
               {/* Dashboard Button */}
               <Link
-                href="/vendor-dashboard"
+                href="/dashboard"
                 className="flex items-center justify-center gap-2 w-full bg-[#A83B3B] hover:bg-[#872D2D] text-white font-semibold py-4 rounded-xl transition-all duration-300"
               >
                 Go to Vendor Dashboard

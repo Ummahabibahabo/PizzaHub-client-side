@@ -1,216 +1,226 @@
+import React from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   Check,
   Crown,
+  ShieldCheck,
   Sparkles,
   ArrowRight,
-  ShieldCheck,
-  Pizza,
+  Zap,
 } from "lucide-react";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
+import { getUserPremiumById } from "@/lib/actions/user";
 
-const SubscriptionPage = () => {
-  const freeFeatures = [
-    "Up to 3 active menu items",
-    "Basic vendor dashboard",
-    "Customer order management",
-    "Manage your restaurant profile",
-  ];
+const SubscriptionPage = async () => {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
 
-  const premiumFeatures = [
-    "Unlimited active menu items",
-    "Premium vendor badge",
-    "Featured menu placement on homepage",
-    "Full vendor dashboard access",
-    "Customer order management",
-    "Everything included in Free",
-  ];
+  const userId = session?.user?.id;
+
+  const premiumResult = userId ? await getUserPremiumById(userId) : null;
+
+  const isPremium = premiumResult?.premium === true;
 
   return (
-    <div className=" bg-[#FCFAF5] px-4 py-5 md:px-6 lg:px-8">
-      <div>
-        {/* Header */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#A83B3B]">
-              Your Pizzeria
-            </p>
+    <div className="min-h-screen bg-[#FCFAF5] px-4 py-10">
+      <div className="mx-auto max-w-5xl">
+        {/* Back Button */}
+        <Link
+          href="/dashboard/vendor"
+          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-[#786C64] hover:text-[#A83B3B]"
+        >
+          <ArrowLeft size={18} />
+          Back to Dashboard
+        </Link>
 
-            <h1 className="text-2xl font-semibold text-[#29211E] md:text-3xl">
-              Subscription
-            </h1>
+        {/* Heading */}
+        <div className="mb-10 text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[3px] text-[#A83B3B]">
+            Vendor Subscription
+          </p>
 
-            <p className="mt-1 text-sm text-gray-500">
-              Choose a plan that helps your restaurant grow.
-            </p>
-          </div>
-        </div>
+          <h1 className="text-3xl font-bold text-[#29211D] sm:text-4xl">
+            Subscription Plans
+          </h1>
 
-        {/* Intro Section */}
-        <div className="mb-6 text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#F5E5DE] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#A83B3B]">
-            <Sparkles size={14} />
-            Plans that rise with you
-          </div>
-
-          <h2 className="text-2xl font-semibold text-[#29211E] md:text-4xl">
-            Make room for <span className="italic text-[#A83B3B]">more.</span>
-          </h2>
-
-          <p className="mx-auto mt-2 max-w-xl text-sm leading-5 text-gray-500">
-            Whether you're just starting or ready to expand, we have the right
-            plan for your pizzeria.
+          <p className="mt-3 text-sm text-[#8B7D74]">
+            Choose the right plan to grow your food business.
           </p>
         </div>
 
-        {/* Pricing Cards */}
-        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-5 md:grid-cols-2">
-          {/* Free Plan */}
-          <div className="flex flex-col rounded-2xl border border-[#E8DED4] bg-white p-5 shadow-sm md:p-6">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#A83B3B]">
-                The Starter
-              </span>
+        {isPremium ? (
+          /* Premium Active */
+          <div className="mx-auto max-w-2xl overflow-hidden rounded-3xl border border-[#E8DED4] bg-white shadow-xl">
+            {/* Premium Header */}
+            <div className="relative overflow-hidden bg-[#A83B3B] px-6 py-10 text-center">
+              <Sparkles
+                size={35}
+                className="absolute left-8 top-5 text-white/20"
+              />
 
-              <span className="rounded-full bg-[#F5E5DE] px-3 py-1 text-[10px] font-bold text-[#A83B3B]">
-                CURRENT PLAN
-              </span>
+              <Crown
+                size={45}
+                className="absolute bottom-5 right-8 text-white/20"
+              />
+
+              <div className="relative">
+                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-lg">
+                  <Check size={45} className="text-green-600" />
+                </div>
+
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[3px] text-white/80">
+                  Subscription Active
+                </p>
+
+                <h2 className="text-3xl font-bold text-white sm:text-4xl">
+                  You're Premium!
+                </h2>
+
+                <p className="mt-3 text-sm text-white/80">
+                  Your Premium subscription is currently active.
+                </p>
+              </div>
             </div>
 
-            <div className="mb-1 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F9EDE7] text-[#A83B3B]">
-                <Pizza size={21} />
+            {/* Premium Content */}
+            <div className="p-6 sm:p-9">
+              {/* Plan Details */}
+              <div className="mb-7 flex items-center gap-4 rounded-2xl border border-[#E8DED4] bg-[#FCFAF5] p-5">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#A83B3B]">
+                  <Crown size={28} className="text-white" />
+                </div>
+
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-[#29211D]">
+                    PizzaHub Premium
+                  </h3>
+                  <p className="text-sm text-[#8B7D74]">Monthly Subscription</p>
+                </div>
+
+                <span className="rounded-full bg-green-100 px-3 py-1.5 text-xs font-bold text-green-700">
+                  Active
+                </span>
               </div>
 
-              <h3 className="text-xl font-semibold text-[#29211E]">Free</h3>
-            </div>
+              {/* Benefits */}
+              <h3 className="mb-5 text-lg font-bold text-[#29211D]">
+                Your Premium Benefits
+              </h3>
 
-            <div className="mb-1 mt-3 flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-[#29211E]">$0</span>
-              <span className="text-sm text-gray-400">/ forever</span>
-            </div>
-
-            <p className="mb-5 text-sm text-gray-500">
-              Everything you need to get your pizza business started.
-            </p>
-
-            <div className="mb-5 border-t border-[#F0E8E2]" />
-
-            <p className="mb-4 text-sm font-semibold text-[#29211E]">
-              What's included
-            </p>
-
-            <ul className="flex-1 space-y-3">
-              {freeFeatures.map((feature, index) => (
-                <li
-                  key={index}
-                  className="flex items-start gap-2.5 text-sm text-[#665B55]"
-                >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F5E5DE] text-[#A83B3B]">
-                    <Check size={12} strokeWidth={3} />
-                  </span>
-                  {feature}
-                </li>
-              ))}
-            </ul>
-
-            <button className="mt-6 w-full rounded-xl border border-[#DED2C9] py-2.5 text-sm font-semibold text-[#51443E]">
-              Your Current Plan
-            </button>
-          </div>
-
-          {/* Premium Plan */}
-          <div className="relative flex flex-col overflow-hidden rounded-2xl border border-[#A83B3B] bg-[#A83B3B] p-5 text-white shadow-lg shadow-[#A83B3B]/10 md:p-6">
-            {/* Popular Badge */}
-            <div className="absolute right-4 top-4 flex items-center gap-1 rounded-full bg-[#F5D5C8] px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-wide text-[#8E3434]">
-              <Sparkles size={11} />
-              Most Popular
-            </div>
-
-            <div className="mb-4">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#F2C4B5]">
-                The Full Oven
-              </span>
-            </div>
-
-            <div className="mb-1 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-[#FFD7C8]">
-                <Crown size={21} />
+              <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {[
+                  "Unlimited menu items",
+                  "Premium vendor badge",
+                  "Featured menu placement",
+                  "Better restaurant visibility",
+                ].map((benefit) => (
+                  <div key={benefit} className="flex items-center gap-3">
+                    <ShieldCheck
+                      size={19}
+                      className="shrink-0 text-green-600"
+                    />
+                    <span className="text-sm text-[#786C64]">{benefit}</span>
+                  </div>
+                ))}
               </div>
 
-              <h3 className="text-xl font-semibold">Premium</h3>
-            </div>
+              {/* Dashboard Button */}
+              <Link
+                href="/dashboard/vendor"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#A83B3B] py-4 font-semibold text-white transition-all duration-300 hover:bg-[#872D2D]"
+              >
+                Go to Vendor Dashboard
+                <ArrowRight size={19} />
+              </Link>
 
-            <div className="mb-1 mt-3 flex items-baseline gap-2">
-              <span className="text-3xl font-bold">$19</span>
-              <span className="text-sm text-[#F2C4B5]">/ month</span>
-            </div>
-
-            <p className="mb-5 text-sm leading-5 text-[#F3D7CE]">
-              Take your restaurant to the next level with premium features and
-              unlimited possibilities.
-            </p>
-
-            <div className="mb-5 border-t border-white/20" />
-
-            <p className="mb-4 text-sm font-semibold">
-              Everything in Free, plus
-            </p>
-
-            <ul className="flex-1 space-y-3">
-              {premiumFeatures.map((feature, index) => (
-                <li
-                  key={index}
-                  className="flex items-start gap-2.5 text-sm text-[#F9E7E0]"
-                >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-[#FFD7C8]">
-                    <Check size={12} strokeWidth={3} />
-                  </span>
-                  {feature}
-                </li>
-              ))}
-            </ul>
-
-            <Link
-              href={"/payment"}
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E8B2A4] py-2.5 text-sm font-bold text-[#762E2E] transition hover:bg-[#F1C5B8]"
-            >
-              Upgrade to Premium
-              <ArrowRight size={16} />
-            </Link>
-
-            <p className="mt-3 text-center text-sm text-[#F2C4B5]">
-              Secure payment powered by Stripe.
-            </p>
-          </div>
-        </div>
-
-        {/* Bottom Information */}
-        <div className="mx-auto mt-6 flex max-w-4xl flex-col items-center justify-between gap-3 rounded-2xl border border-[#E8DED4] bg-white p-4 sm:flex-row">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F9EDE7] text-[#A83B3B]">
-              <ShieldCheck size={22} />
-            </div>
-
-            <div>
-              <h4 className="text-sm font-semibold text-[#29211E]">
-                Simple and secure subscription
-              </h4>
-
-              <p className="mt-1 text-sm text-gray-500">
-                Your payment is processed securely through Stripe.
+              <p className="mt-5 text-center text-xs text-[#9A8D84]">
+                Thank you for choosing PizzaHub Premium!
               </p>
             </div>
           </div>
+        ) : (
+          /* Free and Premium Plans */
+          <div className="grid gap-6 md:grid-cols-2">
+            {/* Free Plan */}
+            <div className="rounded-3xl border border-[#E8DED4] bg-white p-7 shadow-sm">
+              <h2 className="text-xl font-bold text-[#29211D]">Free Plan</h2>
 
-          <div className="text-sm font-medium text-[#A83B3B]">
-            Made for the neighborhood.
+              <p className="mt-2 text-sm text-[#8B7D74]">
+                Start your food business with basic features.
+              </p>
+
+              <div className="my-6">
+                <span className="text-4xl font-bold text-[#29211D]">$0</span>
+                <span className="text-sm text-[#8B7D74]"> / forever</span>
+              </div>
+
+              <div className="mb-8 space-y-4">
+                {[
+                  "Up to 3 active menu items",
+                  "Basic vendor profile",
+                  "Manage your menu items",
+                ].map((feature) => (
+                  <div key={feature} className="flex items-center gap-3">
+                    <Check size={18} className="text-green-600" />
+                    <span className="text-sm text-[#786C64]">{feature}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-xl border border-[#E8DED4] bg-[#FCFAF5] py-3 text-center text-sm font-semibold text-[#786C64]">
+                Current Free Plan
+              </div>
+            </div>
+
+            {/* Premium Plan */}
+            <div className="relative rounded-3xl border-2 border-[#A83B3B] bg-white p-7 shadow-sm">
+              <div className="absolute -top-4 right-6 rounded-full bg-[#A83B3B] px-4 py-2 text-xs font-bold text-white">
+                RECOMMENDED
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Crown size={23} className="text-[#A83B3B]" />
+                <h2 className="text-xl font-bold text-[#29211D]">
+                  Premium Plan
+                </h2>
+              </div>
+
+              <p className="mt-2 text-sm text-[#8B7D74]">
+                Unlock more opportunities for your food business.
+              </p>
+
+              <div className="my-6">
+                <span className="text-4xl font-bold text-[#29211D]">$20</span>
+                <span className="text-sm text-[#8B7D74]"> / month</span>
+              </div>
+
+              <div className="mb-8 space-y-4">
+                {[
+                  "Unlimited menu items",
+                  "Premium vendor badge",
+                  "Featured menu placement",
+                  "Better restaurant visibility",
+                ].map((feature) => (
+                  <div key={feature} className="flex items-center gap-3">
+                    <Check size={18} className="text-green-600" />
+                    <span className="text-sm text-[#786C64]">{feature}</span>
+                  </div>
+                ))}
+              </div>
+
+              <Link
+                href="/payment"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#A83B3B] py-4 font-semibold text-white transition-all duration-300 hover:bg-[#872D2D]"
+              >
+                <Zap size={18} />
+                Upgrade to Premium
+              </Link>
+            </div>
           </div>
-        </div>
-
-        {/* Footer */}
-        <p className="mt-5 text-center text-xs text-gray-400">
-          © 2026 PizzaHub. Fresh pizza, bigger opportunities.
-        </p>
+        )}
       </div>
     </div>
   );

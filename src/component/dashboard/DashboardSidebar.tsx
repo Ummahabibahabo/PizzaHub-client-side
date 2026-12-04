@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { redirect, usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
 import {
@@ -117,6 +117,7 @@ const roleSidebarItems = {
 
 const DashboardSidebarPage = ({ user }: { user: TDashboardbarItem }) => {
   const pathname = usePathname();
+  const router = useRouter();
 
   const { data: session } = authClient.useSession();
 
@@ -126,9 +127,11 @@ const DashboardSidebarPage = ({ user }: { user: TDashboardbarItem }) => {
 
   const sidebarItems = roleSidebarItems[role as TUser] || [];
 
+  // Logout
   const handleSignOut = async () => {
     await authClient.signOut();
-    redirect("/");
+
+    router.push("/");
   };
 
   return (
@@ -234,7 +237,7 @@ const DashboardSidebarPage = ({ user }: { user: TDashboardbarItem }) => {
 
         <SidebarMenu>
           {/* Sign Out */}
-          {/* <SidebarMenuItem>
+          <SidebarMenuItem>
             <SidebarMenuButton
               onClick={handleSignOut}
               className="h-10 rounded-xl text-[#C83D3D] hover:bg-red-50 hover:text-[#C83D3D]"
@@ -242,7 +245,7 @@ const DashboardSidebarPage = ({ user }: { user: TDashboardbarItem }) => {
               <FaUser size={16} />
               <span className="text-sm font-medium">Sign out</span>
             </SidebarMenuButton>
-          </SidebarMenuItem> */}
+          </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
