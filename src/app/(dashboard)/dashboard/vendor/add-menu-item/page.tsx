@@ -16,8 +16,10 @@ import {
 import Link from "next/link";
 import React, { useState } from "react";
 import { authClient } from "../../../../../lib/auth-client";
-import { redirect } from "next/navigation";
 import { toast } from "react-toastify";
+import { getMenusCount } from "@/lib/actions/getMenuCount";
+import { getUserPremiumById } from "@/lib/actions/user";
+import { redirect } from "next/navigation";
 
 const AddMenuItemPage = () => {
   const { data: session } = authClient.useSession();
@@ -37,9 +39,32 @@ const AddMenuItemPage = () => {
   const handleAddButton = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    // Check user
+    if (!user) {
+      toast.error("Please login first");
+      return;
+    }
+
     const formData = new FormData(e.currentTarget);
 
     const imageFile = formData.get("image") as File;
+
+    // number of menu add by the vendor
+    const countResult = await getMenusCount();
+
+    // Check premium user
+    const premiumResult = await getUserPremiumById(user.id);
+
+    console.log("PremiumResult", premiumResult);
+
+    // Free user can add maximum 3 menu items
+    if (countResult >= 3 && !premiumResult?.premium) {
+      toast.warning(
+        "You've reached your Free Plan limit! Upgrade to Premium to add unlimited menu items.",
+      );
+
+      redirect("/payment");
+    }
 
     const imageUrl = await uploadImage(imageFile);
 
@@ -50,21 +75,22 @@ const AddMenuItemPage = () => {
       price: formData.get("price") as string,
       location: formData.get("location") as string,
       image: imageUrl,
-      vendorId: user?.id,
-      vendorName: user?.name,
-      vendorEmail: user?.email,
-      vendorImage: user?.image,
-      vendorTime: user?.createdAt,
+      vendorId: user.id,
+      vendorName: user.name,
+      vendorEmail: user.email,
+      vendorImage: user.image,
+      vendorTime: user.createdAt,
     };
 
     const result = await addMenu(addMenuData);
 
     if (result) {
-      toast.success(`${addMenuData.itemName} successfully added .`);
-      redirect("/dashboard/vendor/my-menu-items");
+      toast.success(`${addMenuData.itemName} successfully added.`);
+      window.location.href = "/dashboard/vendor/my-menu-items";
     }
 
     console.log(result);
+    console.log("count result", countResult);
   };
 
   return (

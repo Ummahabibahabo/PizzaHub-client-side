@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Check,
   Crown,
@@ -169,10 +170,13 @@ const SubscriptionPage = () => {
               ))}
             </ul>
 
-            <button className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E8B2A4] py-2.5 text-sm font-bold text-[#762E2E] transition hover:bg-[#F1C5B8]">
+            <Link
+              href={"/payment"}
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E8B2A4] py-2.5 text-sm font-bold text-[#762E2E] transition hover:bg-[#F1C5B8]"
+            >
               Upgrade to Premium
               <ArrowRight size={16} />
-            </button>
+            </Link>
 
             <p className="mt-3 text-center text-sm text-[#F2C4B5]">
               Secure payment powered by Stripe.
