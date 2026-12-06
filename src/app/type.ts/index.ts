@@ -49,6 +49,8 @@ export type Order = {
   totalPrice: number;
   vendorName: string;
   vendorEmail: string;
+  vendorImage: string;
   requestDate: string;
+  customerMessage?: string;
   orderStatus: "Pending" | "Accepted" | "Rejected" | "Cancelled";
 };

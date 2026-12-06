@@ -24,6 +24,7 @@ import {
   User,
   Plus,
   Minus,
+  MessageSquare,
 } from "lucide-react";
 
 import { toast } from "react-toastify";
@@ -68,10 +69,10 @@ export function CustomerOrderPage({ detailsData }: CustomerOrderProps) {
 
     // Order Data
     const orderData = {
-      customerId: customer?.id,
-      customerName: customer?.name,
-      customerEmail: customer?.email,
-      customerImage: customer?.image,
+      customerId: customer.id,
+      customerName: customer.name,
+      customerEmail: customer.email,
+      customerImage: customer.image,
 
       // Delivery Information
       deliveryDate: new Date(
@@ -84,6 +85,10 @@ export function CustomerOrderPage({ detailsData }: CustomerOrderProps) {
 
       deliveryAddress: formData.get("deliveryAddress") as string,
 
+      // Customer Message
+      customerMessage: formData.get("customerMessage") as string,
+
+      // Item Information
       itemId: detailsData._id,
       itemName: detailsData.itemName,
       itemImage: detailsData.image,
@@ -93,9 +98,12 @@ export function CustomerOrderPage({ detailsData }: CustomerOrderProps) {
       quantity: quantity,
       totalPrice: totalPrice,
 
+      // Vendor Information
       vendorName: detailsData.vendorName,
       vendorEmail: detailsData.vendorEmail,
+      vendorImage: detailsData.vendorImage,
 
+      // Request Date
       requestDate: new Date().toLocaleDateString("en-GB", {
         day: "2-digit",
         month: "long",
@@ -268,6 +276,32 @@ export function CustomerOrderPage({ detailsData }: CustomerOrderProps) {
               required
               className="w-full resize-none rounded-lg border border-[#E8DED4] bg-white px-4 py-3 text-sm outline-none focus:border-[#A83B3B]"
             />
+          </div>
+
+          {/* Customer Message */}
+          <div>
+            <label
+              htmlFor="customerMessage"
+              className="mb-2 block text-sm font-semibold text-[#332522]"
+            >
+              <MessageSquare size={16} className="mr-2 inline text-[#A83B3B]" />
+              Customer Message
+              <span className="ml-2 text-xs font-normal text-gray-400">
+                (Optional)
+              </span>
+            </label>
+
+            <textarea
+              id="customerMessage"
+              name="customerMessage"
+              rows={3}
+              placeholder="Write any special instructions for the vendor..."
+              className="w-full resize-none rounded-lg border border-[#E8DED4] bg-white px-4 py-3 text-sm outline-none focus:border-[#A83B3B]"
+            />
+
+            <p className="mt-1 text-xs text-gray-400">
+              You can share any special instructions about your order.
+            </p>
           </div>
 
           {/* Order Information */}
