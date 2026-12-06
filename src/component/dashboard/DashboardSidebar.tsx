@@ -71,7 +71,7 @@ const roleSidebarItems = {
   customer: [
     {
       title: "Overview",
-      href: "/dashboard/customer",
+      href: "/dashboard/customer/Overview",
       icon: FaChartPie,
     },
     {

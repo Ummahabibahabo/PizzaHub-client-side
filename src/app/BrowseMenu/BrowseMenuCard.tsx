@@ -30,7 +30,7 @@ const BrowseMenuCard = ({ item }: { item: MenuItem }) => {
           </h2>
 
           <p className="shrink-0 text-lg font-bold text-[#A83B3B]">
-            ৳{item.price}
+            ${item.price}
           </p>
         </div>
 

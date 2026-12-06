@@ -13,12 +13,14 @@ import {
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { MenuItem } from "@/app/type.ts";
+import { CustomerOrderPage } from "@/app/(dashboard)/dashboard/customer/my-orders/customerOrderPage";
 
 interface MenuDetailsProps {
   detailsData: MenuItem;
 }
 
 const MenuDetailsCard = ({ detailsData }: MenuDetailsProps) => {
+  console.log("Details Data", detailsData);
   const { data: session } = authClient.useSession();
 
   const user = session?.user;
@@ -120,10 +122,7 @@ const MenuDetailsCard = ({ detailsData }: MenuDetailsProps) => {
 
             {/* Order Button */}
             {canOrder && (
-              <button className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-[#A83B3B] py-4 font-semibold text-white transition hover:bg-[#872D2D]">
-                <ShoppingBag size={20} />
-                Order Now
-              </button>
+              <CustomerOrderPage detailsData={detailsData}></CustomerOrderPage>
             )}
 
             {/* Own Item Message */}
