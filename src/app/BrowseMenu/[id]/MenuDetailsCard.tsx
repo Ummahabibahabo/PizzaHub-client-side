@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MenuItem } from "@/app/type";
+
 import {
   MapPin,
   ShoppingBag,
@@ -12,6 +12,7 @@ import {
   Tag,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { MenuItem } from "@/app/type.ts";
 
 interface MenuDetailsProps {
   detailsData: MenuItem;
