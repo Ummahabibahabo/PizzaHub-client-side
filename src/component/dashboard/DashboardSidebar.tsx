@@ -89,7 +89,7 @@ const roleSidebarItems = {
   admin: [
     {
       title: "Overview",
-      href: "/dashboard/admin",
+      href: "/dashboard/admin/overview",
       icon: FaChartPie,
     },
     {

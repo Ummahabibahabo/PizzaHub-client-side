@@ -11,14 +11,24 @@ import {
   Mail,
   Tag,
 } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
 
 interface MenuDetailsProps {
   detailsData: MenuItem;
 }
 
 const MenuDetailsCard = ({ detailsData }: MenuDetailsProps) => {
+  const { data: session } = authClient.useSession();
+
+  const user = session?.user;
+
+  // Order Permission
+  const canOrder =
+    user?.role === "customer" ||
+    (user?.role === "vendor" && user?.email !== detailsData.vendorEmail);
+
   return (
-    <div className="min-h-screen bg-[#FCFAF5] px-4 py-10 md:px-8">
+    <div className="bg-[#FCFAF5] px-4 py-10 md:px-8">
       <div className="mx-auto max-w-6xl">
         {/* Back Button */}
         <Link
@@ -77,7 +87,7 @@ const MenuDetailsCard = ({ detailsData }: MenuDetailsProps) => {
               <p className="text-sm font-medium text-gray-500">Price</p>
 
               <p className="mt-1 text-3xl font-bold text-[#A83B3B]">
-                ৳{detailsData.price}
+                ${detailsData.price}
               </p>
             </div>
 
@@ -108,10 +118,37 @@ const MenuDetailsCard = ({ detailsData }: MenuDetailsProps) => {
             </div>
 
             {/* Order Button */}
-            <button className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-[#A83B3B] py-4 font-semibold text-white transition hover:bg-[#872D2D]">
-              <ShoppingBag size={20} />
-              Order Now
-            </button>
+            {canOrder && (
+              <button className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-[#A83B3B] py-4 font-semibold text-white transition hover:bg-[#872D2D]">
+                <ShoppingBag size={20} />
+                Order Now
+              </button>
+            )}
+
+            {/* Own Item Message */}
+            {user?.role === "vendor" &&
+              user?.email === detailsData.vendorEmail && (
+                <p className="mt-8 rounded-xl bg-[#F9EDE7] p-4 text-center text-sm font-medium text-[#A83B3B]">
+                  You cannot order your own items.
+                </p>
+              )}
+
+            {/* Admin Message */}
+            {user?.role === "admin" && (
+              <p className="mt-8 rounded-xl bg-gray-100 p-4 text-center text-sm font-medium text-gray-600">
+                Admins cannot place customer orders.
+              </p>
+            )}
+
+            {/* Login Message */}
+            {!user && (
+              <Link
+                href="/login"
+                className="mt-8 flex w-full items-center justify-center rounded-xl bg-[#A83B3B] py-4 font-semibold text-white transition hover:bg-[#872D2D]"
+              >
+                Login to Order
+              </Link>
+            )}
           </div>
         </div>
 
