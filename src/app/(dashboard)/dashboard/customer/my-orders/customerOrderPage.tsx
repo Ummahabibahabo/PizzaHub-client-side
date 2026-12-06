@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+
 import { OrderPost } from "@/lib/actions/orderPost";
 
 import {
@@ -27,6 +28,7 @@ import {
 
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 
 interface CustomerOrderProps {
   detailsData: MenuItem;
@@ -38,16 +40,40 @@ export function CustomerOrderPage({ detailsData }: CustomerOrderProps) {
 
   const router = useRouter();
 
+  // Customer Information
+  const { data: session, isPending } = authClient.useSession();
+
+  const customer = session?.user;
+
+  // Price Calculation
   const itemPrice = Number(detailsData.price);
   const totalPrice = itemPrice * quantity;
 
+  // Handle Order
   const handleOrderButton = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    // Check Login
+    if (isPending) {
+      toast.info("Please wait...");
+      return;
+    }
+
+    if (!customer?.email) {
+      toast.error("Please login first!");
+      return;
+    }
+
     const formData = new FormData(e.currentTarget);
 
+    // Order Data
     const orderData = {
-      // Customer delivery information
+      customerId: customer?.id,
+      customerName: customer?.name,
+      customerEmail: customer?.email,
+      customerImage: customer?.image,
+
+      // Delivery Information
       deliveryDate: new Date(
         formData.get("deliveryDate") as string,
       ).toLocaleDateString("en-GB", {
@@ -58,23 +84,24 @@ export function CustomerOrderPage({ detailsData }: CustomerOrderProps) {
 
       deliveryAddress: formData.get("deliveryAddress") as string,
 
-      // Item information
       itemId: detailsData._id,
       itemName: detailsData.itemName,
       itemImage: detailsData.image,
       category: detailsData.category,
       price: detailsData.price,
 
-      // Quantity and Total Price
       quantity: quantity,
       totalPrice: totalPrice,
 
-      // Vendor information
       vendorName: detailsData.vendorName,
       vendorEmail: detailsData.vendorEmail,
 
-      // Order information
-      requestDate: new Date(),
+      requestDate: new Date().toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      }),
+
       orderStatus: "Pending" as const,
     };
 
@@ -298,7 +325,7 @@ export function CustomerOrderPage({ detailsData }: CustomerOrderProps) {
 
             <Button
               type="submit"
-              disabled={loading}
+              disabled={loading || isPending || !customer?.email}
               className="bg-[#A83B3B] text-white hover:bg-[#872D2D]"
             >
               {loading ? "Placing Order..." : "Confirm Order"}

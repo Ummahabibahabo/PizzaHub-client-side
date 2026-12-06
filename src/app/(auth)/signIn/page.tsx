@@ -14,17 +14,17 @@ const SigninPage = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   // Redirect according to user role
- const handleRoleRedirect = (role?: string) => {
-   if (role === "admin") {
-     router.push("/dashboard/admin");
-   } else if (role === "vendor") {
-     router.push("/dashboard/vendor");
-   } else if (role === "customer") {
-     router.push("/dashboard/customer");
-   } else {
-     router.push("/signIn");
-   }
- };
+  const handleRoleRedirect = (role?: string) => {
+    if (role === "admin") {
+      router.push("/dashboard/admin");
+    } else if (role === "vendor") {
+      router.push("/dashboard/vendor");
+    } else if (role === "customer") {
+      router.push("/dashboard/customer/Overview");
+    } else {
+      router.push("/signIn");
+    }
+  };
 
   // Credential Login
   const handleSignInBtn = async (e: React.FormEvent<HTMLFormElement>) => {

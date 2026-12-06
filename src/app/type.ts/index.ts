@@ -32,3 +32,23 @@ export interface OrderData {
   deliveryDate: string;
   deliveryAddress: string;
 }
+export type Order = {
+  _id: string;
+  customerId: string;
+  customerName: string;
+  customerEmail: string;
+  customerImage: string;
+  deliveryDate: string;
+  deliveryAddress: string;
+  itemId: string;
+  itemName: string;
+  itemImage: string;
+  category: string;
+  price: string;
+  quantity: number;
+  totalPrice: number;
+  vendorName: string;
+  vendorEmail: string;
+  requestDate: string;
+  orderStatus: "Pending" | "Accepted" | "Rejected" | "Cancelled";
+};

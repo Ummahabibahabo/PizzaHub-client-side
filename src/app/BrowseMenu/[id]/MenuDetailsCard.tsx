@@ -143,7 +143,7 @@ const MenuDetailsCard = ({ detailsData }: MenuDetailsProps) => {
             {/* Login Message */}
             {!user && (
               <Link
-                href="/login"
+                href="/signIn"
                 className="mt-8 flex w-full items-center justify-center rounded-xl bg-[#A83B3B] py-4 font-semibold text-white transition hover:bg-[#872D2D]"
               >
                 Login to Order
