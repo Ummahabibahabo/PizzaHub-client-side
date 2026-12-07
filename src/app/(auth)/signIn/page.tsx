@@ -16,7 +16,7 @@ const SigninPage = () => {
   // Redirect according to user role
   const handleRoleRedirect = (role?: string) => {
     if (role === "admin") {
-      router.push("/dashboard/admin");
+      router.push("/dashboard/admin/overview");
     } else if (role === "vendor") {
       router.push("/dashboard/vendor");
     } else if (role === "customer") {

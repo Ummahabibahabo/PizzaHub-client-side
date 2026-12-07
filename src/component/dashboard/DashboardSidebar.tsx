@@ -38,7 +38,7 @@ const roleSidebarItems = {
   vendor: [
     {
       title: "Overview",
-      href: "/dashboard/vendor",
+      href: "/dashboard/vendor/overview",
       icon: FaChartPie,
     },
     {

@@ -13,6 +13,7 @@ interface BrowseSearchProps {
 }
 
 const BrowseSearchPage = ({ browseData }: BrowseSearchProps) => {
+  console.log("Browse Data", browseData);
   // Search state
   const [searchTerm, setSearchTerm] = useState("");
 

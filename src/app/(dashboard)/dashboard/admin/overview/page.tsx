@@ -1,7 +1,5 @@
-import React from "react";
-
-const OverviewPage = () => {
-  return <div>OverviewPage</div>;
+const AdminOverviewPage = () => {
+  return <div>AdminOverviewPage</div>;
 };
 
-export default OverviewPage;
+export default AdminOverviewPage;
