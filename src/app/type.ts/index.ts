@@ -27,6 +27,7 @@ export interface MenuItem {
   vendorTime?: Date;
   vendorImage?: string | null;
   status: "Pending" | "Approved" | "Rejected";
+  createdAt: string;
 }
 export interface OrderData {
   deliveryDate: string;

@@ -6,3 +6,12 @@ export const deleteOrderPage = async (id: string) => {
   });
   return await res.json();
 };
+export const adminDeletePage = async (id: string) => {
+  const res = await fetch(
+    `${process.env.BASE_URL}/delete-inappropriate-item/${id}`,
+    {
+      method: "DELETE",
+    },
+  );
+  return await res.json();
+};

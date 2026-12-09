@@ -1,22 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import {
-  MapPin,
-  Pizza,
-  Trash2,
-  Eye,
-  ClipboardCheck,
-  UserRound,
-  CalendarDays,
-} from "lucide-react";
+import { MapPin, Pizza, Eye, UserRound, CalendarDays } from "lucide-react";
 import { MenuItem } from "@/app/type.ts";
+import FilterByStatusPage from "./filterByStatus";
+import { useState } from "react";
+import DeleteAdminMenuPage from "./DeleteadminMenu";
+import Link from "next/link";
 
 const ManageMenuItemsCard = ({ item }: { item: MenuItem }) => {
+  const [selectStatus, setSelectStatus] = useState(item.status);
+
   const statusStyle =
-    item.status === "Approved"
+    selectStatus === "Approved"
       ? "bg-green-50 text-green-700 border-green-200"
-      : item.status === "Rejected"
+      : selectStatus === "Rejected"
         ? "bg-red-50 text-red-700 border-red-200"
         : "bg-amber-50 text-amber-700 border-amber-200";
 
@@ -39,7 +37,7 @@ const ManageMenuItemsCard = ({ item }: { item: MenuItem }) => {
         <span
           className={`absolute right-3 top-3 rounded-full border px-3 py-1 text-[11px] font-bold ${statusStyle}`}
         >
-          {item.status}
+          {selectStatus}
         </span>
       </div>
 
@@ -59,7 +57,7 @@ const ManageMenuItemsCard = ({ item }: { item: MenuItem }) => {
           </div>
 
           <p className="shrink-0 text-lg font-bold text-[#A83B3B]">
-            ৳{item.price}
+            ${item.price}
           </p>
         </div>
 
@@ -103,53 +101,33 @@ const ManageMenuItemsCard = ({ item }: { item: MenuItem }) => {
           Submitted:
           <span className="font-medium text-[#332522]">
             {item.createdAt
-              ? new Date(item.createdAt).toLocaleDateString("en-GB")
+              ? new Date(item.createdAt).toLocaleDateString("en-GB", {
+                  day: "2-digit",
+                  month: "long",
+                  year: "numeric",
+                })
               : "N/A"}
           </span>
         </div>
 
         {/* Status */}
-        <div className="mt-3 rounded-xl border border-[#E8DED4] p-3">
-          <div className="mb-2 flex items-center gap-1.5">
-            <ClipboardCheck size={15} className="text-[#A83B3B]" />
-            <h3 className="text-xs font-bold text-[#332522]">Manage Status</h3>
-          </div>
-
-          <select
-            defaultValue={item.status}
-            className="w-full rounded-lg border border-[#E8DED4] bg-[#FCFAF5] px-3 py-2 text-xs font-semibold text-[#332522] outline-none focus:border-[#A83B3B]"
-          >
-            <option value="Pending">Pending</option>
-            <option value="Approved">Approved</option>
-            <option value="Rejected">Rejected</option>
-          </select>
-
-          <button
-            type="button"
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#A83B3B] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#872E2E]"
-          >
-            <ClipboardCheck size={14} />
-            Update Status
-          </button>
-        </div>
-
+        <FilterByStatusPage
+          item={item}
+          selectStatus={selectStatus}
+          setSelectStatus={setSelectStatus}
+        />
         {/* Actions */}
         <div className="mt-auto flex gap-2 pt-3">
-          <button
-            type="button"
+          <Link
+            href={`/BrowseMenu/${item._id}`}
+            type="submit"
             className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#E8DED4] bg-[#FCFAF5] py-2.5 text-xs font-semibold text-[#332522] transition hover:border-[#A83B3B] hover:text-[#A83B3B]"
           >
             <Eye size={15} />
             View Details
-          </button>
+          </Link>
 
-          <button
-            type="button"
-            title="Delete Item"
-            className="flex items-center justify-center rounded-lg border border-red-200 bg-red-50 px-3 text-red-600 transition hover:bg-red-100"
-          >
-            <Trash2 size={16} />
-          </button>
+          <DeleteAdminMenuPage item={item}></DeleteAdminMenuPage>
         </div>
       </div>
     </div>

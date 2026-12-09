@@ -22,24 +22,19 @@ const DeleteMyOrderPage = ({ order }: { order: Order }) => {
   const router = useRouter();
 
   const handleDeleteButton = async () => {
-    try {
-      const result = await deleteOrderPage(order._id);
+    const result = await deleteOrderPage(order._id);
 
-      if (result) {
-        toast.success(`${order.itemName} order cancelled successfully`);
-        router.refresh();
-      } else {
-        toast.error("Failed to cancel order");
-      }
-    } catch (error) {
-      console.log(error);
-      toast.error("Something went wrong");
+    if (result) {
+      toast.success(`${order.itemName} order cancelled successfully`);
+      router.refresh();
+    } else {
+      toast.error("Failed to cancel order");
     }
   };
 
   return (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
+      <AlertDialogTrigger>
         <button
           type="button"
           className="flex items-center justify-center gap-1.5 rounded-lg border border-[#f0d4d1] px-3 py-2.5 text-xs font-semibold text-[#c83e42] transition hover:bg-[#fceaea] dark:border-[#633030] dark:hover:bg-[#492323]"
