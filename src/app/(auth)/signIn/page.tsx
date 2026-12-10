@@ -18,7 +18,7 @@ const SigninPage = () => {
     if (role === "admin") {
       router.push("/dashboard/admin/overview");
     } else if (role === "vendor") {
-      router.push("/dashboard/vendor");
+      router.push("/dashboard/vendor/overview");
     } else if (role === "customer") {
       router.push("/dashboard/customer/Overview");
     } else {
