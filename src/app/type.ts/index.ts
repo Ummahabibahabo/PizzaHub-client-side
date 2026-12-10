@@ -11,6 +11,7 @@ export type TDashboardbarItem = {
   email: string;
   image?: string;
   role: string;
+  createdAt: string;
 };
 export type TUser = "vendor" | "customer" | "admin";
 export interface MenuItem {

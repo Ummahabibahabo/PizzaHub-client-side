@@ -56,7 +56,17 @@ export const MyOrderCardPage = ({ order }: { order: Order }) => {
             Order Status
           </p>
 
-          <span className="rounded-full border border-[#f0dfbd] bg-[#fff5df] px-4 py-1.5 text-xs font-bold text-[#b58a36] dark:border-[#66502a] dark:bg-[#49391e] dark:text-[#f2c66e]">
+          <span
+            className={`rounded-full border px-4 py-1.5 text-xs font-bold ${
+              order.orderStatus === "Accepted"
+                ? "border-green-200 bg-green-50 text-green-700 dark:border-green-800 dark:bg-green-950 dark:text-green-400"
+                : order.orderStatus === "Rejected"
+                  ? "border-red-200 bg-red-50 text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-400"
+                  : order.orderStatus === "Pending"
+                    ? "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-400"
+                    : "border-gray-200 bg-gray-50 text-gray-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400"
+            }`}
+          >
             {order.orderStatus}
           </span>
         </div>
@@ -178,7 +188,9 @@ export const MyOrderCardPage = ({ order }: { order: Order }) => {
             View
           </Link>
 
-          <DeleteMyOrderPage order={order} />
+          {order.orderStatus === "Pending" && (
+            <DeleteMyOrderPage order={order} />
+          )}
         </div>
       </div>
     </div>

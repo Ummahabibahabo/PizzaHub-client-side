@@ -295,6 +295,16 @@ const ProfileContent = ({ user }: { user: TDashboardbarItem }) => {
                         Member Since
                       </span>
                     </div>
+
+                    <p className="font-semibold capitalize text-[#292524] dark:text-white">
+                      {user.createdAt
+                        ? new Date(user.createdAt).toLocaleDateString("en-GB", {
+                            day: "2-digit",
+                            month: "long",
+                            year: "numeric",
+                          })
+                        : "Not available"}
+                    </p>
                   </div>
                 </div>
               </div>

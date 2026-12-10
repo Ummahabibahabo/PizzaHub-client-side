@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, Crown, ShieldCheck, CreditCard } from "lucide-react";
 
