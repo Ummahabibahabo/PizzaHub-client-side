@@ -58,42 +58,42 @@ const SignupPage = () => {
   };
 
   return (
-    <div className="flex items-center justify-center px-4 py-10">
+    <div className="flex items-center justify-center bg-white px-4 py-10 dark:bg-[#171717]">
       {/* Signup Card */}
       <form
         onSubmit={handleSignUpBtn}
-        className="relative w-full max-w-md bg-[#FBFAF3] rounded-2xl p-6 sm:p-8 shadow-2xl"
+        className="relative w-full max-w-md rounded-2xl bg-[#FBFAF3] p-6 shadow-2xl dark:border dark:border-gray-700 dark:bg-[#242424] sm:p-8"
       >
         {/* Close Button */}
         <button
           type="button"
           onClick={handleClose}
-          className="absolute top-7 right-7 text-[#554D46] hover:text-[#A53A37] transition"
+          className="absolute right-7 top-7 text-[#554D46] transition hover:text-[#A53A37] dark:text-gray-400 dark:hover:text-red-400"
         >
           <X size={21} />
         </button>
 
         {/* Logo */}
         <div className="mb-5">
-          <div className="w-11 h-11 rounded-xl bg-[#A53A37] flex items-center justify-center shadow-sm">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#A53A37] shadow-sm">
             <Pizza size={26} className="text-white" strokeWidth={2} />
           </div>
         </div>
 
         {/* Heading */}
         <div className="mb-6">
-          <h2 className="text-3xl sm:text-[34px] font-serif text-[#302923]">
+          <h2 className="font-serif text-3xl text-[#302923] dark:text-white sm:text-[34px]">
             Create account
           </h2>
 
-          <p className="text-sm text-[#82766C] mt-2">
+          <p className="mt-2 text-sm text-[#82766C] dark:text-gray-400">
             Join PizzaHub and enjoy delicious moments.
           </p>
         </div>
 
         {/* Name */}
         <div className="mb-4">
-          <label className="block text-sm font-semibold text-[#554D46] mb-2">
+          <label className="mb-2 block text-sm font-semibold text-[#554D46] dark:text-gray-300">
             Full name
           </label>
 
@@ -102,13 +102,13 @@ const SignupPage = () => {
             name="name"
             placeholder="Enter your name"
             required
-            className="w-full h-11 px-3 rounded-lg border border-[#E8E2D8] bg-white text-[#302923] placeholder:text-[#A69D95] outline-none focus:border-[#A53A37] transition"
+            className="h-11 w-full rounded-lg border border-[#E8E2D8] bg-white px-3 text-[#302923] outline-none transition placeholder:text-[#A69D95] focus:border-[#A53A37] dark:border-gray-600 dark:bg-[#303030] dark:text-white dark:placeholder:text-gray-500 dark:focus:border-red-400"
           />
         </div>
 
         {/* Account Role */}
         <div className="mb-4">
-          <label className="block text-sm font-semibold text-[#554D46] mb-2">
+          <label className="mb-2 block text-sm font-semibold text-[#554D46] dark:text-gray-300">
             Account Type
           </label>
 
@@ -116,7 +116,7 @@ const SignupPage = () => {
             name="role"
             defaultValue=""
             required
-            className="w-full h-11 px-3 rounded-lg border border-[#E8E2D8] bg-white text-[#302923] outline-none focus:border-[#A53A37] transition"
+            className="h-11 w-full rounded-lg border border-[#E8E2D8] bg-white px-3 text-[#302923] outline-none transition focus:border-[#A53A37] dark:border-gray-600 dark:bg-[#303030] dark:text-white dark:focus:border-red-400"
           >
             <option value="" disabled>
               Select your account type
@@ -129,7 +129,7 @@ const SignupPage = () => {
 
         {/* Image URL */}
         <div className="mb-4">
-          <label className="block text-sm font-semibold text-[#554D46] mb-2">
+          <label className="mb-2 block text-sm font-semibold text-[#554D46] dark:text-gray-300">
             Image URL
           </label>
 
@@ -137,13 +137,13 @@ const SignupPage = () => {
             type="url"
             name="image"
             placeholder="Enter your image URL"
-            className="w-full h-11 px-3 rounded-lg border border-[#E8E2D8] bg-white text-[#302923] placeholder:text-[#A69D95] outline-none focus:border-[#A53A37] transition"
+            className="h-11 w-full rounded-lg border border-[#E8E2D8] bg-white px-3 text-[#302923] outline-none transition placeholder:text-[#A69D95] focus:border-[#A53A37] dark:border-gray-600 dark:bg-[#303030] dark:text-white dark:placeholder:text-gray-500 dark:focus:border-red-400"
           />
         </div>
 
         {/* Email */}
         <div className="mb-4">
-          <label className="block text-sm font-semibold text-[#554D46] mb-2">
+          <label className="mb-2 block text-sm font-semibold text-[#554D46] dark:text-gray-300">
             Email address
           </label>
 
@@ -152,13 +152,13 @@ const SignupPage = () => {
             name="email"
             placeholder="you@example.com"
             required
-            className="w-full h-11 px-3 rounded-lg border border-[#E8E2D8] bg-white text-[#302923] placeholder:text-[#A69D95] outline-none focus:border-[#A53A37] transition"
+            className="h-11 w-full rounded-lg border border-[#E8E2D8] bg-white px-3 text-[#302923] outline-none transition placeholder:text-[#A69D95] focus:border-[#A53A37] dark:border-gray-600 dark:bg-[#303030] dark:text-white dark:placeholder:text-gray-500 dark:focus:border-red-400"
           />
         </div>
 
         {/* Password */}
         <div className="mb-5">
-          <label className="block text-sm font-semibold text-[#554D46] mb-2">
+          <label className="mb-2 block text-sm font-semibold text-[#554D46] dark:text-gray-300">
             Password
           </label>
 
@@ -168,14 +168,14 @@ const SignupPage = () => {
               name="password"
               placeholder="Enter your password"
               required
-              className="w-full h-11 px-3 pr-11 rounded-lg border border-[#E8E2D8] bg-white text-[#302923] placeholder:text-[#A69D95] outline-none focus:border-[#A53A37] transition"
+              className="h-11 w-full rounded-lg border border-[#E8E2D8] bg-white px-3 pr-11 text-[#302923] outline-none transition placeholder:text-[#A69D95] focus:border-[#A53A37] dark:border-gray-600 dark:bg-[#303030] dark:text-white dark:placeholder:text-gray-500 dark:focus:border-red-400"
             />
 
             {/* Show / Hide Button */}
             <button
               type="button"
               onClick={handlePassword}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#82766C] hover:text-[#A53A37] transition"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#82766C] transition hover:text-[#A53A37] dark:text-gray-400 dark:hover:text-red-400"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <Eye size={19} /> : <EyeOff size={19} />}
@@ -186,35 +186,37 @@ const SignupPage = () => {
         {/* Signup Button */}
         <button
           type="submit"
-          className="w-full h-11 rounded-lg bg-[#C83D3D] hover:bg-[#A53A37] text-white font-semibold text-sm transition-all duration-300 shadow-sm"
+          className="h-11 w-full rounded-lg bg-[#C83D3D] text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[#A53A37]"
         >
           Create account <span className="ml-2">→</span>
         </button>
 
         {/* Divider */}
-        <div className="flex items-center gap-4 my-5">
-          <div className="flex-1 h-px bg-[#E8E2D8]"></div>
+        <div className="my-5 flex items-center gap-4">
+          <div className="h-px flex-1 bg-[#E8E2D8] dark:bg-gray-700"></div>
 
-          <span className="text-xs font-medium text-[#A69D95]">OR</span>
+          <span className="text-xs font-medium text-[#A69D95] dark:text-gray-500">
+            OR
+          </span>
 
-          <div className="flex-1 h-px bg-[#E8E2D8]"></div>
+          <div className="h-px flex-1 bg-[#E8E2D8] dark:bg-gray-700"></div>
         </div>
 
         {/* Google Signup */}
         <button
           type="button"
-          className="w-full h-11 rounded-lg border border-[#E8E2D8] bg-white hover:bg-[#F8F5EF] text-[#554D46] font-semibold text-sm flex items-center justify-center gap-3 transition-all duration-300"
+          className="flex h-11 w-full items-center justify-center gap-3 rounded-lg border border-[#E8E2D8] bg-white text-sm font-semibold text-[#554D46] transition-all duration-300 hover:bg-[#F8F5EF] dark:border-gray-600 dark:bg-[#303030] dark:text-gray-200 dark:hover:bg-[#383838]"
         >
           <FcGoogle size={21} />
           Continue with Google
         </button>
 
         {/* Login Link */}
-        <p className="text-center text-xs text-[#82766C] mt-5">
+        <p className="mt-5 text-center text-xs text-[#82766C] dark:text-gray-400">
           Already have an account?{" "}
           <Link
             href="/signIn"
-            className="font-semibold text-[#A53A37] hover:underline"
+            className="font-semibold text-[#A53A37] hover:underline dark:text-red-400"
           >
             Sign in
           </Link>

@@ -24,12 +24,12 @@ const SubscriptionPage = async () => {
   const isPremium = premiumResult?.premium === true;
 
   return (
-    <div className="min-h-screen bg-[#FCFAF5] px-4 py-10">
-      <div className="mx-auto max-w-5xl">
+    <div className=" bg-[#FCFAF5] px-4 py-10 dark:bg-[#171717]">
+      <div>
         {/* Back Button */}
         <Link
           href="/dashboard/vendor"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-[#786C64] hover:text-[#A83B3B]"
+          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-[#786C64] hover:text-[#A83B3B] dark:text-gray-400 dark:hover:text-red-400"
         >
           <ArrowLeft size={18} />
           Back to Dashboard
@@ -41,18 +41,18 @@ const SubscriptionPage = async () => {
             Vendor Subscription
           </p>
 
-          <h1 className="text-3xl font-bold text-[#29211D] sm:text-4xl">
+          <h1 className="text-3xl font-bold text-[#29211D] dark:text-white sm:text-4xl">
             Subscription Plans
           </h1>
 
-          <p className="mt-3 text-sm text-[#8B7D74]">
+          <p className="mt-3 text-sm text-[#8B7D74] dark:text-gray-400">
             Choose the right plan to grow your food business.
           </p>
         </div>
 
         {isPremium ? (
           /* Premium Active */
-          <div className="mx-auto max-w-2xl overflow-hidden rounded-3xl border border-[#E8DED4] bg-white shadow-xl">
+          <div className="mx-auto max-w-2xl overflow-hidden rounded-3xl border border-[#E8DED4] bg-white shadow-xl dark:border-gray-700 dark:bg-[#242424]">
             {/* Premium Header */}
             <div className="relative overflow-hidden bg-[#A83B3B] px-6 py-10 text-center">
               <Sparkles
@@ -87,16 +87,19 @@ const SubscriptionPage = async () => {
             {/* Premium Content */}
             <div className="p-6 sm:p-9">
               {/* Plan Details */}
-              <div className="mb-7 flex items-center gap-4 rounded-2xl border border-[#E8DED4] bg-[#FCFAF5] p-5">
+              <div className="mb-7 flex items-center gap-4 rounded-2xl border border-[#E8DED4] bg-[#FCFAF5] p-5 dark:border-gray-700 dark:bg-[#303030]">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#A83B3B]">
                   <Crown size={28} className="text-white" />
                 </div>
 
                 <div className="flex-1">
-                  <h3 className="text-lg font-bold text-[#29211D]">
+                  <h3 className="text-lg font-bold text-[#29211D] dark:text-white">
                     PizzaHub Premium
                   </h3>
-                  <p className="text-sm text-[#8B7D74]">Monthly Subscription</p>
+
+                  <p className="text-sm text-[#8B7D74] dark:text-gray-400">
+                    Monthly Subscription
+                  </p>
                 </div>
 
                 <span className="rounded-full bg-green-100 px-3 py-1.5 text-xs font-bold text-green-700">
@@ -105,7 +108,7 @@ const SubscriptionPage = async () => {
               </div>
 
               {/* Benefits */}
-              <h3 className="mb-5 text-lg font-bold text-[#29211D]">
+              <h3 className="mb-5 text-lg font-bold text-[#29211D] dark:text-white">
                 Your Premium Benefits
               </h3>
 
@@ -121,7 +124,10 @@ const SubscriptionPage = async () => {
                       size={19}
                       className="shrink-0 text-green-600"
                     />
-                    <span className="text-sm text-[#786C64]">{benefit}</span>
+
+                    <span className="text-sm text-[#786C64] dark:text-gray-300">
+                      {benefit}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -135,7 +141,7 @@ const SubscriptionPage = async () => {
                 <ArrowRight size={19} />
               </Link>
 
-              <p className="mt-5 text-center text-xs text-[#9A8D84]">
+              <p className="mt-5 text-center text-xs text-[#9A8D84] dark:text-gray-500">
                 Thank you for choosing PizzaHub Premium!
               </p>
             </div>
@@ -144,16 +150,24 @@ const SubscriptionPage = async () => {
           /* Free and Premium Plans */
           <div className="grid gap-6 md:grid-cols-2">
             {/* Free Plan */}
-            <div className="rounded-3xl border border-[#E8DED4] bg-white p-7 shadow-sm">
-              <h2 className="text-xl font-bold text-[#29211D]">Free Plan</h2>
+            <div className="rounded-3xl border border-[#E8DED4] bg-white p-7 shadow-sm dark:border-gray-700 dark:bg-[#242424]">
+              <h2 className="text-xl font-bold text-[#29211D] dark:text-white">
+                Free Plan
+              </h2>
 
-              <p className="mt-2 text-sm text-[#8B7D74]">
+              <p className="mt-2 text-sm text-[#8B7D74] dark:text-gray-400">
                 Start your food business with basic features.
               </p>
 
               <div className="my-6">
-                <span className="text-4xl font-bold text-[#29211D]">$0</span>
-                <span className="text-sm text-[#8B7D74]"> / forever</span>
+                <span className="text-4xl font-bold text-[#29211D] dark:text-white">
+                  $0
+                </span>
+
+                <span className="text-sm text-[#8B7D74] dark:text-gray-400">
+                  {" "}
+                  / forever
+                </span>
               </div>
 
               <div className="mb-8 space-y-4">
@@ -164,36 +178,46 @@ const SubscriptionPage = async () => {
                 ].map((feature) => (
                   <div key={feature} className="flex items-center gap-3">
                     <Check size={18} className="text-green-600" />
-                    <span className="text-sm text-[#786C64]">{feature}</span>
+
+                    <span className="text-sm text-[#786C64] dark:text-gray-300">
+                      {feature}
+                    </span>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-xl border border-[#E8DED4] bg-[#FCFAF5] py-3 text-center text-sm font-semibold text-[#786C64]">
+              <div className="rounded-xl border border-[#E8DED4] bg-[#FCFAF5] py-3 text-center text-sm font-semibold text-[#786C64] dark:border-gray-700 dark:bg-[#303030] dark:text-gray-300">
                 Current Free Plan
               </div>
             </div>
 
             {/* Premium Plan */}
-            <div className="relative rounded-3xl border-2 border-[#A83B3B] bg-white p-7 shadow-sm">
+            <div className="relative rounded-3xl border-2 border-[#A83B3B] bg-white p-7 shadow-sm dark:bg-[#242424]">
               <div className="absolute -top-4 right-6 rounded-full bg-[#A83B3B] px-4 py-2 text-xs font-bold text-white">
                 RECOMMENDED
               </div>
 
               <div className="flex items-center gap-2">
                 <Crown size={23} className="text-[#A83B3B]" />
-                <h2 className="text-xl font-bold text-[#29211D]">
+
+                <h2 className="text-xl font-bold text-[#29211D] dark:text-white">
                   Premium Plan
                 </h2>
               </div>
 
-              <p className="mt-2 text-sm text-[#8B7D74]">
+              <p className="mt-2 text-sm text-[#8B7D74] dark:text-gray-400">
                 Unlock more opportunities for your food business.
               </p>
 
               <div className="my-6">
-                <span className="text-4xl font-bold text-[#29211D]">$20</span>
-                <span className="text-sm text-[#8B7D74]"> / month</span>
+                <span className="text-4xl font-bold text-[#29211D] dark:text-white">
+                  $20
+                </span>
+
+                <span className="text-sm text-[#8B7D74] dark:text-gray-400">
+                  {" "}
+                  / month
+                </span>
               </div>
 
               <div className="mb-8 space-y-4">
@@ -205,7 +229,10 @@ const SubscriptionPage = async () => {
                 ].map((feature) => (
                   <div key={feature} className="flex items-center gap-3">
                     <Check size={18} className="text-green-600" />
-                    <span className="text-sm text-[#786C64]">{feature}</span>
+
+                    <span className="text-sm text-[#786C64] dark:text-gray-300">
+                      {feature}
+                    </span>
                   </div>
                 ))}
               </div>

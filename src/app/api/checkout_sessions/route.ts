@@ -4,34 +4,62 @@ import { stripe } from "@/lib/stripe";
 import { getSession } from "@/lib/core/server";
 
 export async function POST() {
-  const UserSession = await getSession();
-
   try {
+    const UserSession = await getSession();
+
+    if (!UserSession?.user) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Please login first",
+        },
+        { status: 401 },
+      );
+    }
+
     const headersList = await headers();
     const origin = headersList.get("origin");
 
-    // Create Checkout Sessions from body params.
+    if (!origin) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Origin not found",
+        },
+        { status: 400 },
+      );
+    }
+
     const session = await stripe.checkout.sessions.create({
       line_items: [
         {
-          // Provide the exact Price ID (for example, price_1234) of the product you want to sell
           price: "price_1UirkyImhzaUrs2MH6m9PEpP",
           quantity: 1,
         },
       ],
+
       mode: "subscription",
-      customer_email: UserSession?.user.email,
+
+      customer_email: UserSession.user.email,
+
       metadata: {
-        userId: UserSession?.user.id as string,
+        userId: UserSession.user.id,
+        vendorName: UserSession.user.name,
+        vendorEmail: UserSession.user.email,
+        plan: "Premium",
       },
+
       success_url: `${origin}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
-      // Provide a name (for example, hosted_web_0001) to label this Checkout integration and measure its conversion independently
+
+      cancel_url: `${origin}/payment/cancel`,
+
       integration_identifier: "pizzaHub_web_001",
     });
 
     return NextResponse.redirect(session.url as string, 303);
   } catch (err) {
     const error = err instanceof Error ? err : new Error(String(err));
+
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
