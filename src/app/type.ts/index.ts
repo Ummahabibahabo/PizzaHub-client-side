@@ -56,3 +56,12 @@ export type Order = {
   customerMessage?: string;
   orderStatus: "Pending" | "Accepted" | "Rejected" | "Cancelled";
 };
+export type User = {
+  _id: string;
+  name: string;
+  email: string;
+  image: string;
+  role: string;
+  premium?: boolean;
+  createdAt: string;
+};
