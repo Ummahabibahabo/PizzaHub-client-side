@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { ToastContainer } from "react-toastify";
 import NavbarPage from "./Navbar/page";
+import FooterSection from "@/components/home/FooterSection";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,9 +27,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="bg-[#FBFAF3]">
+      <body className="bg-[#FBFAF3] dark:bg-[#171412] transition-colors duration-300">
         <NavbarPage></NavbarPage>
         <main className="max-w-7xl mx-auto px-6">{children}</main>
+        <FooterSection />
         <ToastContainer />
       </body>
     </html>

@@ -28,7 +28,13 @@ export interface MenuItem {
   vendorTime?: Date;
   vendorImage?: string | null;
   status: "Pending" | "Approved" | "Rejected";
+  isActive?: boolean;
   createdAt: string;
+}
+
+export interface CategoryCount {
+  name: string;
+  count: number;
 }
 export interface OrderData {
   deliveryDate: string;

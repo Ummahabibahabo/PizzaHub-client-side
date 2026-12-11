@@ -10,15 +10,19 @@ import SortByPrice from "./SortByPrice";
 
 interface BrowseSearchProps {
   browseData: MenuItem[];
+  initialCategory?: string;
 }
 
-const BrowseSearchPage = ({ browseData }: BrowseSearchProps) => {
+const BrowseSearchPage = ({
+  browseData,
+  initialCategory = "All",
+}: BrowseSearchProps) => {
   console.log("Browse Data", browseData);
   // Search state
   const [searchTerm, setSearchTerm] = useState("");
 
   // Category state
-  const [selectCategory, setSelectCategory] = useState("All");
+  const [selectCategory, setSelectCategory] = useState(initialCategory);
 
   // Location state
   const [selectLocation, setSelectLocation] = useState("");
@@ -114,11 +118,10 @@ const BrowseSearchPage = ({ browseData }: BrowseSearchProps) => {
             <button
               key={category}
               onClick={() => setSelectCategory(category)}
-              className={`rounded-xl px-3 py-2 text-sm font-medium ${
-                selectCategory === category
+              className={`rounded-xl px-3 py-2 text-sm font-medium ${selectCategory === category
                   ? "bg-[#A53A37] text-white"
                   : "border border-gray-300 bg-white text-gray-700 hover:bg-[#C5F2A5]"
-              }`}
+                }`}
             >
               {category}
             </button>

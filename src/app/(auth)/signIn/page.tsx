@@ -1,5 +1,5 @@
 "use client";
-
+import { getUserDetails } from "@/lib/actions/user";
 import { authClient } from "@/lib/auth-client";
 import { Pizza, X, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
@@ -25,7 +25,19 @@ const SigninPage = () => {
       router.push("/signIn");
     }
   };
+  // user blocked check
+  const handleUserBlockCheck = async (userId: string) => {
+    const userData = await getUserDetails(userId);
+    if (userData?.isBlocked === true) {
+      await authClient.signOut();
 
+      toast.error("Admin has blocked your account!");
+
+      return false;
+    }
+
+    return true;
+  };
   // Credential Login
   const handleSignInBtn = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -54,6 +66,12 @@ const SigninPage = () => {
 
     if (sessionError || !session?.user) {
       toast.error("Unable to get user information");
+      return;
+    }
+    // Check blocked status
+    const isAllowed = await handleUserBlockCheck(session.user.id);
+
+    if (!isAllowed) {
       return;
     }
 

@@ -10,16 +10,18 @@ import {
   UserRound,
   Mail,
   Tag,
+  CheckCircle,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
-import { MenuItem } from "@/app/type.ts";
+import { MenuItem, Order } from "@/app/type.ts";
 import { CustomerOrderPage } from "@/app/(dashboard)/dashboard/customer/my-orders/customerOrderPage";
 
 interface MenuDetailsProps {
   detailsData: MenuItem;
+  alreadyOrdered: Order;
 }
 
-const MenuDetailsCard = ({ detailsData }: MenuDetailsProps) => {
+const MenuDetailsCard = ({ detailsData, alreadyOrdered }: MenuDetailsProps) => {
   console.log("Details Data", detailsData);
   const { data: session } = authClient.useSession();
 
@@ -120,10 +122,15 @@ const MenuDetailsCard = ({ detailsData }: MenuDetailsProps) => {
               </div>
             </div>
 
-            {/* Order Button */}
-            {canOrder && (
-              <CustomerOrderPage detailsData={detailsData}></CustomerOrderPage>
-            )}
+            {canOrder &&
+              (alreadyOrdered ? (
+                <div className="mt-8 flex items-center justify-center gap-2 rounded-xl bg-green-50 p-4 text-sm font-semibold text-green-700">
+                  <CheckCircle size={20} />
+                  <span>Already You Ordered</span>
+                </div>
+              ) : (
+                <CustomerOrderPage detailsData={detailsData} />
+              ))}
 
             {/* Own Item Message */}
             {user?.role === "vendor" &&
