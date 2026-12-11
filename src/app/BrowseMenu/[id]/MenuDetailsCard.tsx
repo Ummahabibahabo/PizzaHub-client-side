@@ -35,7 +35,7 @@ const MenuDetailsCard = ({ detailsData }: MenuDetailsProps) => {
       <div className="mx-auto max-w-6xl">
         {/* Back Button */}
         <Link
-          href="/browse-menu"
+          href="/BrowseMenu"
           className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-[#A83B3B]"
         >
           <ArrowLeft size={18} />

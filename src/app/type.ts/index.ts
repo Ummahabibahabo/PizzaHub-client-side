@@ -63,5 +63,7 @@ export type User = {
   image: string;
   role: string;
   premium?: boolean;
+  isBlocked?: boolean;
   createdAt: string;
+  updatedAt: string;
 };
