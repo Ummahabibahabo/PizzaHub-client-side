@@ -15,7 +15,7 @@ const FooterSection = () => {
 
   return (
     <footer className="mt-12 border-t border-[#E8E2D8] bg-white text-[#554D46] transition-colors duration-300 dark:border-[#38302B] dark:bg-[#171412] dark:text-[#b8ada5]">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <div className="px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Logo and Short Description */}
           <div>

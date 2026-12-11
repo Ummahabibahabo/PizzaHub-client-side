@@ -30,8 +30,22 @@ export interface MenuItem {
   status: "Pending" | "Approved" | "Rejected";
   isActive?: boolean;
   createdAt: string;
-}
+  reviews?: {
+  orderId: string;
+  customerId: string;
+  customerName: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+}[];
 
+}
+export type Review = {
+  orderId: string;
+  itemId: string;
+  rating: number;
+  comment: string;
+};
 export interface CategoryCount {
   name: string;
   count: number;

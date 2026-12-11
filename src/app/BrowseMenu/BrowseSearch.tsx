@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CiSearch } from "react-icons/ci";
 import { Pizza } from "lucide-react";
-import { MenuItem } from "../type.ts";
+import { MenuItem, RatingInfo } from "../type.ts";
 import BrowseMenuCard from "./BrowseMenuCard";
 import FilterByLocationPage from "./FilterByLocation";
 import SortByPrice from "./SortByPrice";
@@ -11,11 +11,13 @@ import SortByPrice from "./SortByPrice";
 interface BrowseSearchProps {
   browseData: MenuItem[];
   initialCategory?: string;
+  itemRatings?: Record<string, RatingInfo>;
 }
 
 const BrowseSearchPage = ({
   browseData,
   initialCategory = "All",
+  itemRatings = {},
 }: BrowseSearchProps) => {
   console.log("Browse Data", browseData);
   // Search state
@@ -142,7 +144,11 @@ const BrowseSearchPage = ({
       {filteredItemMenu.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredItemMenu.map((item) => (
-            <BrowseMenuCard item={item} key={item._id} />
+            <BrowseMenuCard
+              item={item}
+              ratingInfo={itemRatings[item._id]}
+              key={item._id}
+            />
           ))}
         </div>
       ) : (
