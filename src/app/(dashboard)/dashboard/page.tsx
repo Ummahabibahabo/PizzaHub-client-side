@@ -4,13 +4,11 @@ import { authClient } from "@/lib/auth-client";
 
 import {
   FaPizzaSlice,
-  FaUserCircle,
   FaStore,
   FaShieldAlt,
   FaUser,
   FaUtensils,
   FaClipboardList,
-  FaCreditCard,
   FaArrowRight,
   FaChartPie,
 } from "react-icons/fa";

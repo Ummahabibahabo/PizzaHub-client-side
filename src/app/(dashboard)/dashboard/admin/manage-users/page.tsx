@@ -5,8 +5,8 @@ const ManageUsersPage = async () => {
   const allUsers = await getAllUsers();
 
   return (
-    <div className="min-h-screen bg-[#FCFAF5] px-4 py-8 dark:bg-[#171717] sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+    <div className=" bg-[#FCFAF5] px-4 py-8 dark:bg-[#171717] sm:px-6 lg:px-8">
+      <div>
         {/* Page Heading */}
         <div className="mb-8">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[2px] text-[#A83B3B] dark:text-red-400">
@@ -23,7 +23,7 @@ const ManageUsersPage = async () => {
         </div>
 
         {/* Users Table */}
-        <ManageUsersTable users={allUsers} />
+        <ManageUsersTable allUsers={allUsers} />
       </div>
     </div>
   );

@@ -32,7 +32,7 @@ const MenuDetailsCard = ({ detailsData }: MenuDetailsProps) => {
 
   return (
     <div className="bg-[#FCFAF5] px-4 py-10 md:px-8">
-      <div className="mx-auto max-w-6xl">
+      <div>
         {/* Back Button */}
         <Link
           href="/BrowseMenu"
